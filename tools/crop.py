@@ -1,6 +1,7 @@
 """Вырезает картинки для сайта из макета клиента.
 Запуск: <venv>/bin/python crop.py <maket.png> <папка-вывода>
 """
+import os
 import sys
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
@@ -49,7 +50,10 @@ for name, (cx, cy) in HEARTS.items():
 sheet_w = 0
 for name, x0, y0, x1, y1 in CROPS:
     im = work.crop((x0, y0, x1, y1))
-    im.save(out / f"{name}.jpg", quality=88, optimize=True, progressive=True)
+    if os.environ.get("RAW"):
+        im.save(out / f"{name}.png")  # без потерь — для увеличения нейросетью
+    else:
+        im.save(out / f"{name}.jpg", quality=88, optimize=True, progressive=True)
     print(name, im.size)
 
 # контактный лист для проверки глазом
